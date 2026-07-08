@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOVALEV ALCHEMICA | ปรัชญาแห่งระเบียบขั้นสูง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --void-black: #020203;
+            --imperial-gold: #d4af37;
+            --liquid-gold: #fbf5b7;
+            --deep-gold: #aa771c;
+            --aura-glow: rgba(251, 245, 183, 0.15);
+        }
+
+        body {
+            background-color: var(--void-black);
+            color: #f8fafc;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            letter-spacing: 2px;
+        }
+
+        .font-alchemy { font-family: 'Cinzel Decorative', Georgia, serif; }
+        .font-temple { font-family: 'Cormorant Garamond', serif; }
+
+        .gold-fluid-text {
+            background: linear-gradient(135deg, var(--deep-gold) 0%, var(--liquid-gold) 35%, var(--imperial-gold) 60%, var(--deep-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-illuminated {
+            color: #fbf5b7;
+            text-shadow: 0 0 15px rgba(251, 245, 183, 0.5);
+        }
+
+        .lacquer-vault {
+            background: #06060a;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 2px;
+            transition: border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+        }
+        .lacquer-vault:hover {
+            border-color: var(--imperial-gold);
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.08);
+        }
+
+        .vault-input {
+            background: #020203;
+            border: 1px solid rgba(251, 245, 183, 0.15);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            padding: 16px;
+            width: 100%;
+            transition: all 0.4s ease;
+        }
+        .vault-input:focus {
+            outline: none;
+            border-color: var(--imperial-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-sovereign-draw {
+            border: 1px solid var(--imperial-gold);
+            color: var(--imperial-gold);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            padding: 14px 36px;
+            background: transparent;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .btn-sovereign-draw:hover {
+            background: var(--imperial-gold);
+            color: var(--void-black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+        }
+
+        .quiz-option {
+            border: 1px solid rgba(251, 245, 183, 0.15);
+            background: #06060a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quiz-option.active {
+            border-color: var(--imperial-gold);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .sanctuary-theater {
+            width: 380px;
+            height: 380px;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auric-lens-flare {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(251, 245, 183, 0.14) 0%, rgba(212, 175, 55, 0.05) 50%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(10px);
+            pointer-events: none;
+            animation: flarePulse 6s infinite ease-in-out;
+        }
+
+        @keyframes flarePulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        @keyframes mandalaPulse {
+            0% { transform: scale(0.97) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.03) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0.97) rotate(360deg); opacity: 0.4; }
+        }
+        
+        @keyframes crystalFloat {
+            0% { transform: translateY(-6px) rotateY(0deg); }
+            50% { transform: translateY(6px) rotateY(180deg); }
+            100% { transform: translateY(-6px) rotateY(360deg); }
+        }
+
+        .mandala-bg-lattice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: mandalaPulse 40s infinite linear;
+            pointer-events: none;
+        }
+
+        .crystal-core-3d {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            animation: crystalFloat 10s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vault-drawer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+        }
+
+        #cosmic-dust-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/20 selection:text-amber-200">
+
+    <canvas id="cosmic-dust-canvas"></canvas>
+
+    <header class="fixed w-full z-50 px-4 sm:px-8 py-5 bg-[#020203]/90 backdrop-blur-2xl border-b border-white/[0.05]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <div class="font-alchemy text-[11px] sm:text-base md:text-lg gold-fluid-text tracking-[3px] sm:tracking-[6px] md:tracking-[7px] font-bold uppercase whitespace-nowrap">
+                    KOVALEV ALCHEMICA | THE KOVALEV MINERAL
+                </div>
+                <div class="flex space-x-6 sm:space-x-8 text-[9px] uppercase tracking-[3px] text-slate-300 font-light mt-2">
+                    <a href="#philosophy" class="hover:text-amber-300 transition-colors">แถลงการณ์</a>
+                    <a href="#diagnostic" class="hover:text-amber-300 transition-colors">การปรับเทียบ</a>
+                    <a href="#collection" class="hover:text-amber-300 transition-colors">พอร์ตโฟลิโอ</a>
+                    <a href="#inquiry" class="hover:text-amber-300 transition-colors">การจัดสรร</a>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center space-x-2 font-mono text-[9px] tracking-[4px] border border-amber-500/30 px-4 py-2 bg-black/40">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-slate-400">รอบการจัดสรร:</span>
+                <span class="text-amber-300 font-bold">เหลืออีก 11 ยูนิต</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-6 pt-32 pb-16">
+        <span class="text-[10px] md:text-xs uppercase tracking-[9px] gold-illuminated mb-8 font-medium">
+            ค่าสัมประสิทธิ์ทางสถาปัตยกรรมแห่งความชัดเจนอันสมบูรณ์แบบ
+        </span>
+        
+        <div class="sanctuary-theater mb-6">
+            <div class="auric-lens-flare"></div>
+            
+            <svg class="mandala-bg-lattice text-amber-400/40" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3,4"/>
+                <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,20 170,140 30,140" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,180 170,60 30,60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,40 155,125 45,125" fill="none" stroke="rgba(251,245,183,0.6)" stroke-width="0.75"/>
+            </svg>
+            
+            <div class="crystal-core-3d">
+                <svg class="w-32 h-44 filter drop-shadow-[0_0_35px_rgba(251,245,183,0.7)]" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,5 88,60 50,82" fill="rgba(251,245,183,0.45)" stroke="rgba(251,245,183,0.8)" stroke-width="0.75"/>
+                    <polygon points="50,5 12,60 50,82" fill="rgba(212,175,55,0.3)" stroke="rgba(251,245,183,0.7)" stroke-width="0.75"/>
+                    <polygon points="50,135 88,60 50,82" fill="rgba(170,119,28,0.5)" stroke="rgba(212,175,55,0.75)" stroke-width="0.75"/>
+                    <polygon points="50,135 12,60 50,82" fill="rgba(251,245,183,0.25)" stroke="rgba(212,175,55,0.75)" stroke-width="0.75"/>
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="font-alchemy text-3xl md:text-6xl lg:text-7xl font-bold tracking-[3px] mb-6 max-w-5xl leading-tight text-white">
+            สถาปัตยกรรม <br><span class="gold-fluid-text">แห่งระเบียบขั้นสูง</span>
+        </h1>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent my-4"></div>
+        <p class="max-w-2xl text-slate-200 font-medium text-[11px] md:text-xs uppercase tracking-[6px] leading-relaxed mb-10">
+            ตัวแทนผลึกแห่งเอกฐานสำหรับผู้กำหนดทิศทางของเหตุการณ์ การปรับคลื่นความถี่สู่เอกราชอันสมบูรณ์แบบ
+        </p>
+        <button onclick="scrollToDiagnostic()" class="btn-sovereign-draw text-[9px]">เริ่มต้นการปรับโครงสร้าง</button>
+    </section>
+
+    <section class="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center border-t border-white/[0.03]">
+        <div class="space-y-6">
+            <div class="w-16 h-px mx-auto bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"></div>
+            <h3 class="font-alchemy text-xs gold-fluid-text tracking-[5px] uppercase font-semibold">
+                วงจรแม่เหล็กไฟฟ้าที่มีความแม่นยำสูง
+            </h3>
+            <p class="font-temple text-2xl md:text-4xl italic text-white leading-relaxed font-light px-4">
+                “เครื่องมือนี้ไม่ได้ถูกสร้างขึ้นเพื่อเติมเต็มความว่างเปล่าหรือแก้ไขความผิดปกติ แต่มันสอดประสานกับธรณีสัณฐานอันสมบูรณ์แบบในตัวคุณ นี่คือส้อมเสียงมาตรฐานสำหรับผู้ที่ขอบเขตแห่งเจตจำนงเรียกร้องอิสรภาพอันสมบูรณ์แบบ”
+            </p>
+            <p class="text-[9px] uppercase tracking-[6px] text-amber-200/60 font-medium">
+                การลงทุนในความเสถียรขั้นสูงสุดของวงจรแม่เหล็กไฟฟ้าส่วนบุคคล
+            </p>
+        </div>
+    </section>
+
+    <section id="philosophy" class="relative z-10 max-w-5xl mx-auto px-6 py-28 border-t border-white/[0.05]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-4 text-center lg:text-left">
+                <span class="text-[10px] font-alchemy text-amber-300 tracking-[4px] block font-semibold">กฎแห่งการครอบงำเชิงเอกฐาน</span>
+                <h2 class="font-alchemy text-2xl md:text-3xl text-white tracking-wide leading-snug">อวกาศศิโรราบต่อโครงสร้างเสมอ</h2>
+                <p class="text-xs text-slate-200 font-normal leading-relaxed">
+                    อิทธิพลที่แท้จริงไม่ใช่การควบคุมสสาร แต่คือการสร้างสนามพลังที่สสารจะจัดระเบียบตัวเองได้อย่างไร้ที่ติ ด้วยการหลอมรวมผลึกศาสตร์อันเข้มงวดของการแยกในห้องปฏิบัติการเข้ากับฟิสิกส์แห่งความสอดคล้องของคลื่น Kovalev Alchemica ขอมอบสื่อกลางที่เป็นรูปธรรมสำหรับเมทริกซ์คลื่นที่สมบูรณ์แบบ
+                </p>
+            </div>
+
+            <div class="lg:col-span-7 lacquer-vault p-8 md:p-12 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-amber-400/[0.02] rounded-full blur-3xl"></div>
+                <h3 class="font-alchemy text-xs text-amber-300 tracking-[4px] uppercase mb-6">มาตรฐานทางเทคโนโลยี</h3>
+                <p class="text-white font-temple text-xl md:text-2xl italic font-light leading-relaxed mb-10">
+                    “ผลึกนี้เหนี่ยวนำให้เกิดโครงข่ายแรงตึงที่มีความแม่นยำสูง ขจัดความผันผวนใดๆ ของสิ่งแวดล้อมโดยสิ้นเชิง ธรณีสัณฐานบริสุทธิ์แห่งจิตสำนึกและความเป็นอิสระของการตัดสินใจ”
+                </p>
+                <div class="text-[10px] tracking-[6px] text-amber-300 font-alchemy border-t border-white/[0.06] pt-6 font-medium">
+                    ZERO POINT LAW: เรขาคณิตในฐานะรูปแบบการปกป้องขั้นสูงสุด
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diagnostic" class="relative z-10 max-w-3xl mx-auto px-6 py-16 border-t border-white/[0.05]">
+        <div class="text-center mb-12">
+            <span class="text-[10px] uppercase tracking-[6px] text-amber-300 font-medium block mb-2">โปรโตคอลการปรับเทียบ</span>
+            <h2 class="font-alchemy text-2xl text-white tracking-[3px]">การกำหนดเวกเตอร์เชิงกลยุทธ์</h2>
+            <p class="text-xs text-slate-300 mt-2">เครื่องหมายวิเคราะห์สามประการเพื่อแยกรูปแบบการผสานรวมขั้นสูงสุด</p>
+        </div>
+
+        <div class="lacquer-vault p-8 space-y-8 relative">
+            <div class="quiz-step" id="q-step-1">
+                <h4 class="text-xs uppercase text-amber-300 font-semibold tracking-wider mb-4">1. เวกเตอร์การใช้เจตจำนงของคุณในรอบเชิงเส้นปัจจุบันคืออะไร?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(1, 1, this)">การแยกโมดูลระบบขนาดใหญ่จากเสียงรบกวนทางภูมิรัฐศาสตร์และเทคโนโลยีภายนอก</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(1, 2, this)">การสะสมศักยภาพส่วนลึกของระบบประสาทเพื่อขับเคลื่อนการเปลี่ยนแปลงทางธรณีสัณฐาน</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(1, 3, this)">การตกผลึกของวิสัยทัศน์เชิงกลยุทธ์และสัญชาตญาณที่เหนือกว่าตรรกะมาตรฐาน</div>
+                </div>
+            </div>
+
+            <div class="quiz-step hidden" id="q-step-2">
+                <h4 class="text-xs uppercase text-amber-300 font-semibold tracking-wider mb-4">2. ความหนาแน่นของสภาพแวดล้อมที่ตัวตนของคุณกำลังดำเนินอยู่เป็นอย่างไร?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(2, 1, this)">ศูนย์กลางของทุนโลกที่มีระดับความดันและการเสียดทานซ่อนอยู่สูงสุด</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(2, 2, this)">พื้นที่อิสระของการควบคุมอย่างสันโดษและความสมดุลตามธรรมชาติ</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(2, 3, this)">สนามพลังที่มีพลวัตสูงที่ต้องการการตัดสินใจเชิงกลยุทธ์ที่แม่นยำและฉับไว</div>
+                </div>
+            </div>
+
+            <div class="quiz-step hidden" id="q-step-3">
+                <h4 class="text-xs uppercase text-amber-300 font-semibold tracking-wider mb-4">3. ขนาดของการผสานรวมแบบแฟร็กทัลที่สอดคล้องกับสถานะของคุณคืออะไร?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(3, 1, this)">การกำหนดขอบเขตส่วนบุคคลอย่างประณีตและความเป็นอิสระทางจิตของจิตสำนึก</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(3, 2, this)">การขยายตัวในแนวรัศมี — การฉายเจตจำนงของคุณไปยังโครงสร้างมหภาคภายนอก</div>
+                    <div class="quiz-option p-4 text-xs text-slate-200 hover:border-amber-400/50 transition-colors" onclick="selectOption(3, 3, this)">การประสานรวมที่สมบูรณ์แบบของระบบภายในตามรหัสสัดส่วนทองคำเพื่อความเหนือกว่านับศตวรรษ</div>
+                </div>
+            </div>
+
+            <div class="quiz-result hidden text-center py-6 space-y-4" id="quiz-result-box">
+                <span class="text-[10px] uppercase text-amber-400 font-bold tracking-[4px] block">โมดูลสถาปัตยกรรมที่แยกตัว</span>
+                <div id="recommended-module-title" class="font-alchemy text-2xl text-white">MODULE NO. 7</div>
+                <p id="recommended-module-desc" class="text-xs text-slate-300 max-w-md mx-auto leading-relaxed px-4">
+                    อัลกอริทึมเมทริกซ์ได้แยกพารามิเตอร์ในอุดมคติที่ตรงกับเวกเตอร์เชิงกลยุทธ์ปัจจุบันของคุณ
+                </p>
+                <button class="btn-sovereign-draw text-[9px] mt-4" onclick="scrollToOrder()">ดำเนินการจัดสรร</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-10 max-w-5xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="lacquer-vault p-8 space-y-4">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">I. เอกฐาน (SINGULARITY)</div>
+                <p class="text-xs text-slate-300 font-normal leading-relaxed">ขจัดการบิดเบือนความถี่จากภายนอก สร้างสุญญากาศแม่เหล็กไฟฟ้าของความชัดเจนและความเสถียรทางจิตอันสมบูรณ์แบบ</p>
+            </div>
+            <div class="lacquer-vault p-8 space-y-4">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">II. การสั่นพ้อง (RESONANCE)</div>
+                <p class="text-xs text-slate-300 font-normal leading-relaxed">เพิ่มประสิทธิภาพการใช้พลังงานของระบบเซลล์ ล็อกศักยภาพสูงสุดของการทำงานทางชีวภาพโดยไม่สึกหรอหรือหมดไฟ</p>
+            </div>
+            <div class="lacquer-vault p-8 space-y-4">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">III. เอกราช (SOVEREIGNTY)</div>
+                <p class="text-xs text-slate-300 font-normal leading-relaxed">สลายการแทรกแซงของข้อมูลเบื้องหลัง มั่นใจในความนำไฟฟ้าที่สมบูรณ์แบบและความแม่นยำในการตัดสินใจของคุณ</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="relative z-10 max-w-5xl mx-auto px-6 py-12">
+        <div class="text-center mb-16">
+            <span class="text-[10px] uppercase tracking-[8px] text-gray-300 block mb-3">Sovereign Allocation Portfolio</span>
+            <h2 class="font-alchemy text-3xl text-white tracking-[4px]">พอร์ตโฟลิโอการผสานรวม</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+            <div class="lacquer-vault p-6 md:p-10" id="mod-card-6">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[3px] bg-amber-500/10 px-3 py-1 border border-amber-500/20">MODULE NO. 6</span>
+                            <span class="font-alchemy text-base text-white font-medium">1,597€</span>
+                        </div>
+                        <h4 class="font-temple text-2xl text-white tracking-wide font-light">Core Calibration</h4>
+                        <p class="text-slate-200 text-xs italic font-medium">“เริ่มต้นการประสานรวม ยึดความหนาแน่นพื้นฐานของโครงสร้างวงจรเพื่อความชัดเจนในการรับรู้”</p>
+                    </div>
+                    <button class="btn-sovereign-draw shrink-0 text-xs" onclick="slideOpenVault('mod-6')">เปิดข้อมูลจำเพาะ</button>
+                </div>
+                <div id="mod-6" class="vault-drawer">
+                    <div class="pt-8 mt-8 border-t border-white/[0.06] text-xs text-slate-200 font-normal grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed">
+                        <p>ตัวเร่งปฏิกิริยาเริ่มต้นของความสอดคล้อง ยึดและรักษาเสถียรภาพตัวชี้วัดแม่เหล็กไฟฟ้าของระบบชีวภาพ เตรียมโครงสร้างภายในสำหรับการรับน้ำหนักทางเรขาคณิตที่ซับซ้อนของโมดูลที่สูงขึ้น</p>
+                        <div class="bg-black/40 p-4 border border-white/[0.04] space-y-1 font-mono text-[10px] text-amber-300">
+                            <div>[เวกเตอร์] การรักษาเสถียรภาพเฉพาะจุดของวงจรพื้นฐาน</div>
+                            <div>[ส่วนประกอบ] เมทริกซ์แร่ธาตุโมโนอะตอมิก, เฟส 1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lacquer-vault p-6 md:p-10" id="mod-card-7">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[3px] bg-amber-500/10 px-3 py-1 border border-amber-500/20">MODULE NO. 7</span>
+                            <span class="font-alchemy text-base text-white font-medium">2,584€</span>
+                        </div>
+                        <h4 class="font-temple text-2xl text-white tracking-wide font-light">Radial Expansion</h4>
+                        <p class="text-slate-200 text-xs italic font-medium">“การขยายรัศมีแห่งเจตจำนง การสร้างโดมป้องกันภายนอกที่มีแรงตึงสูง”</p>
+                    </div>
+                    <button class="btn-sovereign-draw shrink-0 text-xs" onclick="slideOpenVault('mod-7')">เปิดข้อมูลจำเพาะ</button>
+                </div>
+                <div id="mod-7" class="vault-drawer">
+                    <div class="pt-8 mt-8 border-t border-white/[0.06] text-xs text-slate-200 font-normal grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed">
+                        <p>ปรับใช้ห่วงความถี่สูงในแนวรัศมีรอบศูนย์บัญชาการปฏิบัติการของผู้เป็นเจ้าของ เหมาะอย่างยิ่งสำหรับการรักษาโฟกัสท่ามกลางแรงกดดันทางข้อมูลที่รุนแรงและสภาพแวดล้อมภายนอกที่เป็นปฏิปักษ์</p>
+                        <div class="bg-black/40 p-4 border border-white/[0.04] space-y-1 font-mono text-[10px] text-amber-300">
+                            <div>[เวกเตอร์] โดมอิสระแนวรัศมี 360 องศา</div>
+                            <div>[ส่วนประกอบ] คอมเพล็กซ์การแยกชั้นบรรยากาศที่มีสปินสูง</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lacquer-vault p-6 md:p-10" id="mod-card-8">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[3px] bg-amber-500/10 px-3 py-1 border border-amber-500/20">MODULE NO. 8</span>
+                            <span class="font-alchemy text-base text-white font-medium">4,181€</span>
+                        </div>
+                        <h4 class="font-temple text-2xl text-white tracking-wide font-light">Mathematical Symmetry</h4>
+                        <p class="text-slate-200 text-xs italic font-medium">“ชัยชนะทางคณิตศาสตร์ ฝังรหัสแฟร็กทัลของสัดส่วนทองคำลงในของเหลวของร่างกายโดยตรง”</p>
+                    </div>
+                    <button class="btn-sovereign-draw shrink-0 text-xs" onclick="slideOpenVault('mod-8')">เปิดข้อมูลจำเพาะ</button>
+                </div>
+                <div id="mod-8" class="vault-drawer">
+                    <div class="pt-8 mt-8 border-t border-white/[0.06] text-xs text-slate-200 font-normal grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed">
+                        <p>ฝังอัลกอริทึมแฟร็กทัลที่สอดประสานเข้ากับสถาปัตยกรรมของสนามชีวภาพโดยตรง ปรับจังหวะภายในให้เข้ากับมาตรฐานมหภาคของความทนทานและความคงกระพัน</p>
+                        <div class="bg-black/40 p-4 border border-white/[0.04] space-y-1 font-mono text-[10px] text-amber-300">
+                            <div>[เวกเตอร์] การปรับโครงสร้างทางเรขาคณิตของระบบร่างกาย</div>
+                            <div>[ส่วนประกอบ] เมทริกซ์ควอนตัมแฟร็กทัลที่เข้ารหัส</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lacquer-vault p-6 md:p-10" id="mod-card-9">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[3px] bg-amber-500/10 px-3 py-1 border border-amber-500/20">MODULE NO. 9</span>
+                            <span class="font-alchemy text-base text-white font-medium">6,765€</span>
+                        </div>
+                        <h4 class="font-temple text-2xl text-white tracking-wide font-light">The Sovereign Code</h4>
+                        <p class="text-slate-200 text-xs italic font-medium">“จุดสูงสุดของเล่นแร่แปรธาตุ เครื่องมือแห่งเอกราชอันสมบูรณ์แบบสำหรับผู้ที่สร้างประวัติศาสตร์”</p>
+                    </div>
+                    <button class="btn-sovereign-draw shrink-0 text-xs" onclick="slideOpenVault('mod-9')">เปิดข้อมูลจำเพาะ</button>
+                </div>
+                <div id="mod-9" class="vault-drawer">
+                    <div class="pt-8 mt-8 border-t border-white/[0.06] text-xs text-slate-200 font-normal grid grid-cols-1 md:grid-cols-2 gap-8 leading-relaxed">
+                        <p>จุดสูงสุดที่แท้จริงของวิศวกรรม Kovalev Alchemica ระบบบูรณาการที่ออกแบบมาเพื่อรักษาอิทธิพลหลายมิติ ความรอบรู้เชิงกลยุทธ์ และความเป็นอิสระทางปัญญาโดยสมบูรณ์จากความผันผวนของระบบภายนอก</p>
+                        <div class="bg-black/40 p-4 border border-white/[0.04] space-y-1 font-mono text-[10px] text-amber-300">
+                            <div>[เวกเตอร์] เอกฐานสนามสมบูรณ์หลายเวกเตอร์</div>
+                            <div>[ส่วนประกอบ] กุญแจผลึกเดี่ยวสปินสูงขั้นสูงสุด</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ritual" class="relative z-10 max-w-4xl mx-auto px-6 py-16 text-center">
+        <span class="text-[10px] uppercase tracking-[7px] text-amber-400 font-semibold block mb-4">โปรโตคอลการถ่ายโอน</span>
+        <h2 class="font-alchemy text-xl md:text-3xl text-white tracking-[5px] mb-12">โปรโตคอลการผสานรวมสิ่งประดิษฐ์</h2>
+        
+        <div class="lacquer-vault p-10 md:p-16 max-w-2xl mx-auto border-dashed border-amber-500/30 space-y-8">
+            <p class="text-xs tracking-[4px] uppercase text-slate-200 font-medium">นี่ไม่ใช่ผลิตภัณฑ์เสริมอาหารทางชีวภาพ นี่คือเมทริกซ์ข้อมูล</p>
+            <p class="text-amber-300 font-temple text-xl md:text-2xl italic font-light max-w-xl mx-auto leading-relaxed py-6 border-y border-white/[0.05]">
+                แร่ Kovalev คือแก่นแท้ของผลึกที่บริสุทธิ์เป็นพิเศษและละลายน้ำได้ทั้งหมด ออกแบบมาเพื่อการถ่ายโอนข้อมูลระบบในทันที
+            </p>
+            <p class="text-xs text-slate-300 font-normal tracking-wide max-w-md mx-auto leading-relaxed">
+                แต่ละองค์ประกอบมีรหัสเพย์โหลดทางเรขาคณิตที่ปรับแนวและปรับโครงสร้างการนำไฟฟ้าภายในของคุณจากภายในสู่ภายนอก
+            </p>
+            <div class="bg-black/80 inline-block px-10 py-5 border border-amber-500/40 font-alchemy text-xs text-white tracking-[4px] shadow-2xl">
+                ละลายผลึกศักดิ์สิทธิ์หนึ่งชิ้นในน้ำที่มีโครงสร้างทุกเช้า
+            </div>
+            <p class="font-temple italic text-amber-400 text-2xl pt-4 tracking-normal">บรรลุเอกราชอันสมบูรณ์แบบ</p>
+        </div>
+    </section>
+
+    <section id="inquiry" class="relative z-10 max-w-2xl mx-auto px-6 py-12 pb-32">
+        <div class="lacquer-vault p-8 md:p-12 bg-[#020203]">
+            <div class="w-6 h-6 border border-amber-500/40 rotate-45 mx-auto mb-4 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-amber-400"></div>
+            </div>
+            <h3 class="text-center font-alchemy text-[11px] uppercase tracking-[5px] text-amber-300 mb-8 font-semibold">
+                ใบสมัครขอรับสิทธิ์ในการผสานรวมยูนิต
+            </h3>
+            
+            <form id="orderForm" onsubmit="transmitSovereignData(event)" class="space-y-5">
+                <div>
+                    <label class="block text-[9px] uppercase tracking-wider text-amber-400/80 mb-2">ข้อมูลจำเพาะของโมดูลที่เลือก</label>
+                    <select id="form-module-select" class="vault-input bg-black appearance-none">
+                        <option value="Module 6">MODULE NO. 6 — 1,597€</option>
+                        <option value="Module 7" selected>MODULE NO. 7 — 2,584€</option>
+                        <option value="Module 8">MODULE NO. 8 — 4,181€</option>
+                        <option value="Module 9">MODULE NO. 9 — 6,765€</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">ชื่อ-นามสกุลเต็ม (การรักษาความลับอย่างเข้มงวด)</label>
+                        <input type="text" id="form-fio" required placeholder="อเล็กซานเดอร์ เมเยนดอร์ฟ" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">ช่องทางการสื่อสารที่ปลอดภัย (โทรศัพท์/Telegram)</label>
+                        <input type="tel" id="form-phone" required placeholder="+66 81 000 0000" class="vault-input">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">ประเทศ</label>
+                        <input type="text" id="form-country" required placeholder="ประเทศไทย" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">เมือง</label>
+                        <input type="text" id="form-city" required placeholder="กรุงเทพมหานคร" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">รหัสไปรษณีย์</label>
+                        <input type="text" id="form-zip" required placeholder="10110" class="vault-input">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">ที่อยู่จัดส่งที่ปลอดภัย (ถนน, อาคาร, ห้องชุด)</label>
+                    <input type="text" id="form-address" required placeholder="999 ถนนพระราม 1 แขวงปทุมวัน" class="vault-input">
+                </div>
+
+                <div class="pt-4 border-t border-white/[0.05]">
+                    <label class="block text-[9px] uppercase tracking-wider text-amber-400/80 mb-3">เส้นทางการหักบัญชีทางการเงิน</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="quiz-option p-4 block text-center rounded-none relative" id="pay-label-bank">
+                            <input type="radio" name="payment_method" value="Bank Transfer" checked class="hidden" onclick="togglePaymentView('bank')">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-200">การโอนเงินผ่านธนาคาร</span>
+                        </label>
+                        <label class="quiz-option p-4 block text-center rounded-none relative" id="pay-label-crypto">
+                            <input type="radio" name="payment_method" value="Cryptocurrency" class="hidden" onclick="togglePaymentView('crypto')">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-200">Cryptocurrency Matrix</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="crypto-details-vault" class="vault-drawer bg-[#06060a] border border-amber-500/20 p-6 font-mono text-[10px] text-slate-200 text-center space-y-3">
+                    <div class="text-amber-400 uppercase tracking-[4px] font-alchemy text-[10px]">เส้นทางบัญชีแยกประเภทการชำระเงินที่ปลอดภัย (USDT TRC20)</div>
+                    <p class="font-sans text-[11px] text-slate-400 max-w-md mx-auto normal-case tracking-normal">
+                        เพื่อรักษาความลับอย่างสมบูรณ์แบบ ให้โอนเงินตามจำนวนที่ระบุไปยังที่อยู่ด้านล่าง เมื่อตรวจสอบการทำธุรกรรมแล้ว สภาผู้เล่นแร่แปรธาตุจะเริ่มจัดส่งด้วยบริการจัดส่งที่ปลอดภัย
+                    </p>
+                    <div onclick="copyCryptoAddress(this)" class="bg-black/90 p-3 border border-white/[0.06] break-all select-all text-amber-200 text-xs tracking-widest font-bold cursor-pointer transition-all hover:border-amber-500/50 hover:bg-black" title="คลิกเพื่อคัดลอกอัตโนมัติ">
+                        TKvQLrvGGdmeutgXsd4HSVjCc8V8dfa2Xe
+                    </div>
+                    <div id="crypto-copy-notice" class="text-[8px] text-slate-500 uppercase tracking-wider transition-colors duration-300">คลิกที่อยู่ด้านบนเพื่อคัดลอกไปยังคลิปบอร์ดของคุณ</div>
+                </div>
+
+                <button type="submit" class="btn-sovereign-draw w-full py-4 text-[10px] mt-2">
+                    ส่งโปรโตคอลคำขอไปยังสภา Alchemica
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="relative z-10 border-t border-white/[0.04] bg-black/40 py-10 text-center text-[9px] text-gray-400 tracking-[5px] uppercase">
+        © Kovalev Alchemica. สงวนลิขสิทธิ์เมทริกซ์ทางปัญญาอันศักดิ์สิทธิ์ทั้งหมด
+    </footer>
+
+    <script>
+        let quizAnswers = { 1: null, 2: null, 3: null };
+
+        function selectOption(step, optionIndex, element) {
+            const container = element.parentElement;
+            Array.from(container.children).forEach(child => child.classList.remove('active'));
+            element.classList.add('active');
+
+            quizAnswers[step] = optionIndex;
+
+            setTimeout(() => {
+                if (step < 3) {
+                    document.getElementById(`q-step-${step}`).classList.add('hidden');
+                    document.getElementById(`q-step-${step + 1}`).classList.remove('hidden');
+                } else {
+                    document.getElementById(`q-step-3`).classList.add('hidden');
+                    calculateQuizResult();
+                }
+            }, 400);
+        }
+
+        function calculateQuizResult() {
+            const resultBox = document.getElementById('quiz-result-box');
+            const title = document.getElementById('recommended-module-title');
+            const desc = document.getElementById('recommended-module-desc');
+            const selectEl = document.getElementById('form-module-select');
+
+            resultBox.classList.remove('hidden');
+
+            if (quizAnswers[1] === 1) {
+                title.innerText = "MODULE NO. 7 — Radial Expansion";
+                desc.innerText = "ตรวจพบความต้องการสูงสำหรับการป้องกันในแนวรัศมีจากแรงกดดันทางเทคโนโลยีและจิตใจของศูนย์กลางทุนโลก โมดูล 7 จะล็อกโดมป้องกันของคุณ";
+                selectEl.value = "Module 7";
+            } else if (quizAnswers[1] === 2) {
+                title.innerText = "MODULE NO. 6 — Core Calibration";
+                desc.innerText = "ทางเลือกที่เหมาะสมที่สุดสำหรับการสลัดความเครียดจากแม่เหล็กไฟฟ้าและสิ่งแวดล้อมที่ซ่อนอยู่ ฟื้นฟูศักยภาพพื้นฐานของระบบประสาทอย่างสมบูรณ์";
+                selectEl.value = "Module 6";
+            } else {
+                if (quizAnswers[3] === 3) {
+                    title.innerText = "MODULE NO. 9 — The Sovereign Code";
+                    desc.innerText = "จุดสูงสุดของการผสานรวมระบบ การฟื้นฟูโครงสร้างสนามและความเป็นอิสระอย่างสมบูรณ์สำหรับผู้นำที่จัดการพลวัตมหภาคระดับโลก";
+                    selectEl.value = "Module 9";
+                } else {
+                    title.innerText = "MODULE NO. 8 — Mathematical Symmetry";
+                    desc.innerText = "การจัดรูปแบบแฟร็กทัลของระบบภายในตามหลักสัดส่วนทองคำ ตกผลึกโฟกัสแห่งเจตจำนงและความชัดเจนของการตัดสินใจเชิงกลยุทธ์ของคุณอย่างสมบูรณ์";
+                    selectEl.value = "Module 8";
+                }
+            }
+
+            const modId = selectEl.value === "Module 6" ? 6 : selectEl.value === "Module 7" ? 7 : selectEl.value === "Module 8" ? 8 : 9;
+            document.querySelectorAll('.lacquer-vault').forEach(card => card.style.borderColor = '');
+            const targetCard = document.getElementById(`mod-card-${modId}`);
+            if(targetCard) targetCard.style.borderColor = '#d4af37';
+        }
+
+        function scrollToOrder() {
+            document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToDiagnostic() {
+            document.getElementById('diagnostic').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function togglePaymentView(type) {
+            const bankLabel = document.getElementById('pay-label-bank');
+            const cryptoLabel = document.getElementById('pay-label-crypto');
+            const cryptoVault = document.getElementById('crypto-details-vault');
+
+            if(type === 'crypto') {
+                cryptoLabel.classList.add('active');
+                bankLabel.classList.remove('active');
+                cryptoVault.style.maxHeight = cryptoVault.scrollHeight + "px";
+                cryptoVault.style.opacity = "1";
+                cryptoVault.style.marginTop = "16px";
+            } else {
+                bankLabel.classList.add('active');
+                cryptoLabel.classList.remove('active');
+                cryptoVault.style.maxHeight = "0px";
+                cryptoVault.style.opacity = "0";
+                cryptoVault.style.marginTop = "0px";
+            }
+        }
+        togglePaymentView('bank');
+
+        function copyCryptoAddress(element) {
+            const addressText = element.innerText.trim();
+            navigator.clipboard.writeText(addressText).then(() => {
+                const notice = document.getElementById('crypto-copy-notice');
+                if(notice) {
+                    notice.innerText = "[ เชื่อมต่อโหนดแล้ว — คัดลอกไปยังคลิปบอร์ด ]";
+                    notice.classList.add('text-amber-400', 'font-bold');
+                    setTimeout(() => {
+                        notice.innerText = "คลิกที่อยู่ด้านบนเพื่อคัดลอกไปยังคลิปบอร์ดของคุณ";
+                        notice.classList.remove('text-amber-400', 'font-bold');
+                    }, 2500);
+                }
+            }).catch(err => {
+                console.log('Copy fallback.');
+            });
+        }
+
+        function transmitSovereignData(event) {
+            event.preventDefault();
+
+            const TELEGRAM_BOT_TOKEN = '8827394019:AAF7At3TSCy4ZZQ5fTy70M1_p-rvom6Vjas'; 
+            const TELEGRAM_CHAT_ID = '5644841397';
+
+            const moduleSelected = document.getElementById('form-module-select').value;
+            const fio = document.getElementById('form-fio').value;
+            const phone = document.getElementById('form-phone').value;
+            const country = document.getElementById('form-country').value;
+            const city = document.getElementById('form-city').value;
+            const zip = document.getElementById('form-zip').value;
+            const address = document.getElementById('form-address').value;
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+
+            const rawMessage = `✨ NEW ALCHEMICAL INQUIRY ✨\n\n` +
+                               `📦 Architecture: ${moduleSelected}\n` +
+                               `👤 Client: ${fio}\n` +
+                               `📞 Contact: ${phone}\n` +
+                               `🌍 Destination: ${country}, City: ${city}, ZIP: ${zip}\n` +
+                               `🏠 Street Address: ${address}\n` +
+                               `💳 Settlement: ${paymentMethod}`;
+
+            const requestUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+            fetch(requestUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: rawMessage
+                })
+            })
+            .then(response => {
+                alert('คำขอของคุณได้รับการส่งไปยังสภา Alchemica เพื่อตรวจสอบเรียบร้อยแล้ว กำลังรอการอนุมัติความปลอดภัย');
+                document.getElementById('orderForm').reset();
+            })
+            .catch(error => {
+                alert('เกิดความผิดปกติในการส่งข้อมูล คำขอถูกบันทึกไว้ในเครื่อง');
+            });
+        }
+
+        function slideOpenVault(id) {
+            const vault = document.getElementById(id);
+            if (!vault) return;
+
+            if (vault.style.maxHeight && vault.style.maxHeight !== "0px") {
+                vault.style.maxHeight = "0px";
+                vault.style.opacity = "0";
+                vault.style.marginTop = "0px";
+            } else {
+                vault.style.maxHeight = vault.scrollHeight + "px";
+                vault.style.opacity = "1";
+                vault.style.marginTop = "28px";
+            }
+        }
+
+        const canvas = document.getElementById('cosmic-dust-canvas');
+        const context = canvas.getContext('2d');
+        let dustParticles = [];
+
+        function dynamicallySize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', dynamicallySize);
+        dynamicallySize();
+
+        for(let i = 0; i < 45; i++) {
+            dustParticles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                xVelocity: (Math.random() - 0.5) * 0.06,
+                yVelocity: (Math.random() - 0.5) * 0.06,
+                radius: Math.random() * 1.5 + 0.3
+            });
+        }
+
+        function renderAtmosphere() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = 'rgba(251, 245, 183, 0.35)';
+            dustParticles.forEach(particle => {
+                particle.x += particle.xVelocity;
+                particle.y += particle.yVelocity;
+                
+                if(particle.x < 0 || particle.x > canvas.width) particle.xVelocity *= -1;
+                if(particle.y < 0 || particle.y > canvas.height) particle.yVelocity *= -1;
+                
+                context.beginPath();
+                context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                context.fill();
+            });
+            requestAnimationFrame(renderAtmosphere);
+        }
+        renderAtmosphere();
+    </script>
+</body>
+</html>
